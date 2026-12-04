@@ -1,4 +1,4 @@
 # my-ai-portfolio
-NAME : HASAN
+NAME : Nithya Srirama Pandian
 DEPT: 
 BRANCH: 
