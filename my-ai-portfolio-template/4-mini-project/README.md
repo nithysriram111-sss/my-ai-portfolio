@@ -42,3 +42,6 @@ Deploy the repository using Streamlit Community Cloud. Add `GROQ_API_KEY` under 
 
 ## AQI category ranges used
 Good: 0–50; Satisfactory: 51–100; Moderate: 101–200; Poor: 201–300; Very Poor: 301–400; Severe: 401–500.
+
+
+link = https://my-ai-portfolio-nwm3hagxdqnmhbdqbtjmqe.streamlit.app/
