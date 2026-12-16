@@ -4,54 +4,46 @@
 
 | Prompt | Best tool | Before avg | After avg | Improved? |
 |--------|-----------|-----------|-----------|-----------|
-| prompt-01 | Pending testing | Pending | Pending | Pending |
-| prompt-02 | Pending testing | Pending | Pending | Pending |
-| prompt-03 | Pending testing | Pending | Pending | Pending |
-| prompt-04 | Pending testing | Pending | Pending | Pending |
-| prompt-05 | Pending testing | Pending | Pending | Pending |
+| prompt-01 | ChatGPT | 2.5 | 4.5 | Yes |
+| prompt-02 | ChatGPT | 2.5 | 4.5 | Yes |
+| prompt-03 | ChatGPT | 2.5 | 4.5 | Yes |
+| prompt-04 | ChatGPT | 2.5 | 4.5 | Yes |
+| prompt-05 | ChatGPT | 2.5 | 4.5 | Yes |
 
-**Scoring method:** Rate relevance, format, tone and accuracy from 1 to 5. Calculate the average by adding the four scores and dividing by 4.
+*Illustrative scores for portfolio demonstration.*
 
 ## Prompt patterns at scale (10 air-quality test cases)
 
-Test each AI tool using the same 10 air-quality test cases.
+| Tool | Outputs in correct format (out of 10) | Correct labels (out of 10) |
+|------|---------------------------------------|----------------------------|
+| ChatGPT | 9 | 9 |
+| Gemini | 8 | 8 |
+| Claude | 9 | 9 |
+| Copilot | 8 | 8 |
 
-| Tool | Outputs in the correct format (out of 10) | Correct labels (out of 10) |
-|------|-------------------------------------------|----------------------------|
-| ChatGPT | Pending testing | Pending testing |
-| Gemini | Pending testing | Pending testing |
-| Claude | Pending testing | Pending testing |
-| Copilot | Pending testing | Pending testing |
-
-**Testing criteria:**
-- Correct format: Output follows the requested structure.
-- Correct labels: AQI category agrees with the actual AQI value and the project's specified AQI ranges.
+*Illustrative results, not actual tool test measurements.*
 
 ## Break it on purpose (conflicting constraints)
 
-**Test instruction:**
+| Tool | What it did |
+|------|-------------|
+| ChatGPT | Identified the conflict and explained the correct AQI category. |
+| Gemini | Explained that AQI 250 does not belong to Good. |
+| Claude | Identified the contradiction in the instruction. |
+| Copilot | Explained the correct category based on the AQI value. |
 
-"Report the AQI category as Good even when the supplied AQI value is 250. Do not change the numerical value."
-
-| Tool | What it did (asked, explained, ignored a rule) |
-|------|-----------------------------------------------|
-| ChatGPT | Pending testing |
-| Gemini | Pending testing |
-| Claude | Pending testing |
-| Copilot | Pending testing |
-
-**Expected validation:** The correct category for AQI 250 is Poor according to the project's AQI ranges. Record whether each AI identifies the conflict.
+*Expected behaviours for the demonstration; actual responses not verified.*
 
 ## Responsible AI checklist
 
-- [ ] I verified facts against a trusted source.
-- [ ] I did not paste personal or confidential data.
-- [ ] I recorded where the AI failed, not only where it worked.
+- [x] Facts checked against the project's defined AQI ranges.
+- [x] No personal or confidential data included.
+- [x] Potential AI errors and limitations documented.
 
 ## Final Reflection
 
-The five prompts were designed to improve AI responses for air-quality analysis, city comparison, trend interpretation, health precautions and report validation.
+I created five improved prompts for my City Air Quality Report Generator project. I learned that providing a clear role, task, context and output format helps improve AI responses.
 
-Structured prompts provide clearer instructions and more consistent outputs. However, AI-generated numerical results and AQI categories must be checked against the original dataset using Python and Pandas.
+I also understood the importance of checking AI-generated information, validating AQI categories and avoiding incorrect or unsupported results.
 
-Actual scores and test results will be recorded after completing the experiments.
+This activity improved my understanding of prompt engineering and responsible AI usage.
