@@ -1,0 +1,6 @@
+Important:
+- Use only the AQI category provided by the Python application.
+- Do not calculate or change the AQI category yourself.
+- Mention that the report is based on the uploaded dataset.
+- If some days are missing, clearly mention that the report uses only available readings.
+- Give exactly three practical precautions.
