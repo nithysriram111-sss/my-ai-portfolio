@@ -101,19 +101,33 @@ def make_statistics(weekly):
     }
 
 def call_groq(prompt):
-    api_key = os.getenv("GROQ_API_KEY")
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        api_key = os.getenv("GROQ_API_KEY")
+
     if not api_key:
-        raise RuntimeError("Groq API key not found. Add GROQ_API_KEY to your .env file or Streamlit Secrets.")
+        raise RuntimeError("Groq API key not found.")
+
     client = Groq(api_key=api_key)
-    model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+
+    model = st.secrets.get(
+        "GROQ_MODEL",
+        os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    )
+
     response = client.chat.completions.create(
         model=model,
         messages=[
-            {"role": "system", "content": "You write clear, cautious public air-quality information. Treat supplied statistics as the only source of facts. Never invent measurements or medical treatment advice."},
-            {"role": "user", "content": prompt},
+            {
+                "role": "system",
+                "content": "You write clear, cautious public air-quality information. Treat supplied statistics as the only source of facts. Never invent measurements or medical treatment advice."
+            },
+            {"role": "user", "content": prompt}
         ],
         temperature=0.2,
     )
+
     return response.choices[0].message.content
 
 def extract_json(text):
